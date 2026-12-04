@@ -1,0 +1,100 @@
+"""DRF views for AgentShadow X dashboard telemetry and system bootstrap."""
+from rest_framework import status
+from rest_framework.response import Response
+from rest_framework.views import APIView
+
+from agents.models import Agent, SyntheticResource
+from experiments.services import ExperimentService
+from security_engine.services import PolicyConfigService
+from simulations.models import SimulationScenario
+from simulations.services import SimulationService
+
+from .permissions import DashboardAccessPermission
+from .services import DashboardService
+
+
+class HealthCheckView(APIView):
+    """Lightweight health check and subsystem readiness endpoint."""
+
+    permission_classes = [DashboardAccessPermission]
+
+    def get(self, request):
+        active_policy = PolicyConfigService.get_active_policy()
+        return Response(
+            {
+                'status': 'ok',
+                'service': 'AgentShadow X Security Backend',
+                'active_policy': active_policy.name,
+                'counts': {
+                    'agents': Agent.objects.count(),
+                    'resources': SyntheticResource.objects.count(),
+                    'scenarios': SimulationScenario.objects.count(),
+                },
+            }
+        )
+
+
+class DashboardOverviewView(APIView):
+    """High-level KPIs, decision distribution, alerts, and audit integrity."""
+
+    permission_classes = [DashboardAccessPermission]
+
+    def get(self, request):
+        return Response(DashboardService.get_overview())
+
+
+class TrustAnalyticsView(APIView):
+    """Agent trust leaderboard and recent explainable trust history."""
+
+    permission_classes = [DashboardAccessPermission]
+
+    def get(self, request):
+        return Response(DashboardService.get_trust_analytics())
+
+
+class RiskAnalyticsView(APIView):
+    """Workflow risk budgets, remaining headroom, and per-agent risk contributions."""
+
+    permission_classes = [DashboardAccessPermission]
+
+    def get(self, request):
+        return Response(DashboardService.get_risk_analytics())
+
+
+class PendingApprovalsView(APIView):
+    """Live queue of REQUIRE_APPROVAL decisions awaiting operator review."""
+
+    permission_classes = [DashboardAccessPermission]
+
+    def get(self, request):
+        approvals = DashboardService.get_pending_approvals()
+        return Response({'count': len(approvals), 'pending_approvals': approvals})
+
+
+class ProvenanceGraphView(APIView):
+    """Frontend-ready provenance graph (nodes & edges) for a workflow."""
+
+    permission_classes = [DashboardAccessPermission]
+
+    def get(self, request, workflow_id):
+        return Response(DashboardService.get_provenance_graph(workflow_id))
+
+
+class BootstrapSystemView(APIView):
+    """Idempotently seed agents, synthetic resources, policies, scenarios, and benchmark experiment."""
+
+    permission_classes = [DashboardAccessPermission]
+
+    def post(self, request):
+        scenarios = SimulationService.seed_prebuilt_scenarios()
+        experiment = ExperimentService.seed_default_experiment()
+        return Response(
+            {
+                'message': 'AgentShadow X backend bootstrapped successfully.',
+                'agents_count': Agent.objects.count(),
+                'resources_count': SyntheticResource.objects.count(),
+                'scenarios_count': len(scenarios),
+                'default_experiment_code': experiment.experiment_code,
+            },
+            status=status.HTTP_200_OK,
+        )
