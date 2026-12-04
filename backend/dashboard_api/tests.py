@@ -43,3 +43,9 @@ class DashboardApiTests(APITestCase):
         health_resp = self.client.get(reverse('dashboard-health'))
         self.assertEqual(health_resp.status_code, status.HTTP_200_OK)
         self.assertEqual(health_resp.data['status'], 'ok')
+
+        root_resp = self.client.get(reverse('project-api-root'))
+        self.assertEqual(root_resp.status_code, status.HTTP_200_OK)
+        self.assertIn('agents', root_resp.data)
+        self.assertIn('dashboard_overview', root_resp.data)
+

@@ -1,6 +1,7 @@
 """DRF views for AgentShadow X dashboard telemetry and system bootstrap."""
 from rest_framework import status
 from rest_framework.response import Response
+from rest_framework.reverse import reverse
 from rest_framework.views import APIView
 
 from agents.models import Agent, SyntheticResource
@@ -11,6 +12,38 @@ from simulations.services import SimulationService
 
 from .permissions import DashboardAccessPermission
 from .services import DashboardService
+
+
+class ApiRootView(APIView):
+    """Clickable root index of AgentShadow X REST API modules."""
+
+    permission_classes = [DashboardAccessPermission]
+
+    def get(self, request, format=None):
+        return Response(
+            {
+                'service': 'AgentShadow X Security Backend',
+                'dashboard_health': reverse('dashboard-health', request=request, format=format),
+                'dashboard_overview': reverse('dashboard-overview', request=request, format=format),
+                'dashboard_trust_analytics': reverse('dashboard-trust-analytics', request=request, format=format),
+                'dashboard_risk_analytics': reverse('dashboard-risk-analytics', request=request, format=format),
+                'dashboard_approvals': reverse('dashboard-approvals', request=request, format=format),
+                'agents': reverse('agent-list', request=request, format=format),
+                'synthetic_resources': reverse('synthetic-resource-list', request=request, format=format),
+                'agent_communications': reverse('agent-communication-list', request=request, format=format),
+                'provenance_artifacts': reverse('provenance-artifact-list', request=request, format=format),
+                'provenance_records': reverse('provenance-record-list', request=request, format=format),
+                'security_policies': reverse('security-policy-list', request=request, format=format),
+                'trust_history': reverse('trust-history-list', request=request, format=format),
+                'risk_budgets': reverse('risk-budget-list', request=request, format=format),
+                'authorization_decisions': reverse('authorization-decision-list', request=request, format=format),
+                'simulation_scenarios': reverse('simulation-scenario-list', request=request, format=format),
+                'workflow_runs': reverse('workflow-run-list', request=request, format=format),
+                'audit_logs': reverse('audit-log-list', request=request, format=format),
+                'experiments': reverse('experiment-list', request=request, format=format),
+                'experiment_runs': reverse('experiment-run-list', request=request, format=format),
+            }
+        )
 
 
 class HealthCheckView(APIView):
@@ -98,3 +131,4 @@ class BootstrapSystemView(APIView):
             },
             status=status.HTTP_200_OK,
         )
+
