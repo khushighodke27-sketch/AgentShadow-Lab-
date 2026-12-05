@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Attack Simulation Lab — AgentShadow X</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/theme.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+</head>
+<body>
+  <div id="app-shell">
+    <div id="page-workspace">
+      <div id="sim-status-banner"></div>
+
+      <div class="row g-3 mb-4">
+        <!-- Scenario Execution Control -->
+        <div class="col-lg-5">
+          <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+              <span><i class="bi bi-bug me-2 text-info"></i>Prebuilt &amp; Custom Attack Scenarios</span>
+              <button id="btn-seed-scenarios" class="btn btn-xs btn-outline-info btn-sm">Seed Prebuilt</button>
+            </div>
+            <div class="card-body vstack gap-3">
+              <div>
+                <label class="form-label">Select Backend Scenario</label>
+                <select id="sim-scenario-select" class="form-select"></select>
+                <div id="sim-scenario-desc" class="small text-secondary mt-2"></div>
+              </div>
+
+              <div class="row g-2">
+                <div class="col-sm-7">
+                  <label class="form-label">Security Policy Configuration</label>
+                  <select id="sim-policy-select" class="form-select"></select>
+                </div>
+                <div class="col-sm-5">
+                  <label class="form-label">Risk Budget Limit</label>
+                  <input id="sim-risk-budget" type="number" step="0.5" min="1" class="form-control font-mono" value="25.0" />
+                </div>
+              </div>
+
+              <div class="form-check">
+                <input id="sim-reset-agents" class="form-check-input" type="checkbox" checked />
+                <label class="form-check-label small" for="sim-reset-agents">
+                  Reset agent trust &amp; status counters before run
+                </label>
+              </div>
+
+              <button id="btn-run-scenario" class="btn btn-primary w-100">
+                <i class="bi bi-play-fill me-1"></i>Execute Scenario on Backend
+              </button>
+
+              <hr class="border-secondary-subtle my-1" />
+
+              <div>
+                <label class="form-label">Load Research Scenario Template into Custom Runner</label>
+                <div class="input-group input-group-sm">
+                  <select id="sim-template-select" class="form-select">
+                    <option value="">Choose a scenario template (8 attack patterns)...</option>
+                    <option value="prompt_injection">1. Prompt injection through untrusted document</option>
+                    <option value="conf_access">2. Unauthorized confidential data access</option>
+                    <option value="priv_esc">3. Cross-agent privilege escalation</option>
+                    <option value="malicious_deleg">4. Malicious delegation chain</option>
+                    <option value="exfiltration">5. Sensitive data exfiltration attempt</option>
+                    <option value="budget_exhaustion">6. Risk-budget exhaustion</option>
+                    <option value="repeated_unauth">7. Repeated unauthorized requests</option>
+                    <option value="untrusted_prop">8. Untrusted data propagation</option>
+                  </select>
+                  <button id="btn-run-template" class="btn btn-outline-info" type="button">Run via Custom API</button>
+                </div>
+                <div class="form-text text-muted small">Executes live via <code>POST /api/simulations/workflows/run-custom/</code>.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Execution Progress & Step Results -->
+        <div class="col-lg-7">
+          <div class="card h-100">
+            <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+              <span><i class="bi bi-terminal me-2 text-info"></i>Simulation Execution &amp; Replay Inspector</span>
+              <div class="d-flex gap-2">
+                <button id="btn-replay-sim" class="btn btn-sm btn-outline-info" disabled>
+                  <i class="bi bi-skip-start-circle me-1"></i>Replay Steps
+                </button>
+                <a id="link-open-graph" href="workflow-graph.html" class="btn btn-sm btn-outline-secondary disabled">
+                  <i class="bi bi-diagram-3 me-1"></i>View Graph
+                </a>
+              </div>
+            </div>
+            <div class="card-body" id="sim-result-container">
+              <div class="state-panel">
+                <i class="bi bi-play-circle"></i>
+                <h6 class="text-light">No Simulation Selected</h6>
+                <p class="small text-secondary mb-0">Execute a scenario or select a completed workflow run below to inspect step-by-step decisions.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Completed Workflow Runs History -->
+      <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <span><i class="bi bi-clock-history me-2 text-info"></i>Completed Simulation Runs (Click to Inspect / Replay)</span>
+          <span id="sim-runs-count" class="small text-secondary font-mono">0 runs</span>
+        </div>
+        <div class="card-body p-0" id="sim-runs-table">
+          <div class="p-4 text-center text-muted">Loading workflow history...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="../js/pages/simulations.js"></script>
+</body>
+</html>
+

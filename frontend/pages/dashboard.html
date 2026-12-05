@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Security Dashboard — AgentShadow X</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/theme.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+</head>
+<body>
+  <div id="app-shell">
+    <div id="page-workspace">
+      <div id="dashboard-banner"></div>
+
+      <!-- KPI Row -->
+      <div class="row g-3 mb-4" id="dashboard-kpis">
+        <div class="col-6 col-md-4 col-xl-2">
+          <div class="kpi-card">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <div class="kpi-label">Total Agents</div>
+                <div id="kpi-total-agents" class="kpi-value">—</div>
+              </div>
+              <span class="kpi-icon bg-primary bg-opacity-10 text-primary"><i class="bi bi-cpu"></i></span>
+            </div>
+            <div id="kpi-agents-sub" class="kpi-sub">Awaiting backend</div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-xl-2">
+          <div class="kpi-card">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <div class="kpi-label">Active Agents</div>
+                <div id="kpi-active-agents" class="kpi-value">—</div>
+              </div>
+              <span class="kpi-icon bg-success bg-opacity-10 text-success"><i class="bi bi-check-circle"></i></span>
+            </div>
+            <div id="kpi-avg-trust" class="kpi-sub">Avg trust: —</div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-xl-2">
+          <div class="kpi-card">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <div class="kpi-label">Active Workflows</div>
+                <div id="kpi-active-workflows" class="kpi-value">—</div>
+              </div>
+              <span class="kpi-icon bg-info bg-opacity-10 text-info"><i class="bi bi-diagram-3"></i></span>
+            </div>
+            <div id="kpi-workflows-sub" class="kpi-sub">Total runs: —</div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-xl-2">
+          <div class="kpi-card">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <div class="kpi-label">Blocked Actions</div>
+                <div id="kpi-blocked-actions" class="kpi-value">—</div>
+              </div>
+              <span class="kpi-icon bg-danger bg-opacity-10 text-danger"><i class="bi bi-shield-x"></i></span>
+            </div>
+            <div id="kpi-restricted-sub" class="kpi-sub">Restricted: —</div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-xl-2">
+          <div class="kpi-card">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <div class="kpi-label">Pending Approvals</div>
+                <div id="kpi-pending-approvals" class="kpi-value">—</div>
+              </div>
+              <span class="kpi-icon bg-warning bg-opacity-10 text-warning"><i class="bi bi-hourglass-split"></i></span>
+            </div>
+            <div class="kpi-sub"><a href="approvals.html">Review Queue</a></div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-xl-2">
+          <div class="kpi-card">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <div class="kpi-label">Overall Risk Status</div>
+                <div id="kpi-risk-status" class="kpi-value" style="font-size:1.15rem;">—</div>
+              </div>
+              <span class="kpi-icon bg-info bg-opacity-10 text-info"><i class="bi bi-speedometer"></i></span>
+            </div>
+            <div id="kpi-budget-sub" class="kpi-sub">Budget used: —</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Risk Budget Consumption Bar -->
+      <div class="card mb-4">
+        <div class="card-body py-3">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+            <div>
+              <span class="fw-semibold">Aggregate Workflow Risk-Budget Consumption</span>
+              <span id="budget-summary-label" class="text-secondary small ms-2 font-mono">—</span>
+            </div>
+            <div id="audit-integrity-badge" class="small"></div>
+          </div>
+          <div class="soc-progress">
+            <div id="budget-progress-bar" class="soc-progress-bar bg-info" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="row g-3 mb-4">
+        <div class="col-lg-6">
+          <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+              <span><i class="bi bi-graph-up me-2 text-info"></i>Workflow Risk Trend vs Budget Ceiling</span>
+              <span class="text-muted small">Cumulative Risk</span>
+            </div>
+            <div class="card-body">
+              <div id="chart-risk-trend-empty" class="d-none"></div>
+              <div class="chart-box"><canvas id="chart-risk-trend"></canvas></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+              <span><i class="bi bi-bar-chart me-2 text-info"></i>Agent Trust Comparison</span>
+              <span class="text-muted small">0.00 – 1.00</span>
+            </div>
+            <div class="card-body">
+              <div id="chart-trust-empty" class="d-none"></div>
+              <div class="chart-box"><canvas id="chart-trust-compare"></canvas></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="card h-100">
+            <div class="card-header">
+              <i class="bi bi-pie-chart me-2 text-info"></i>Authorization Outcome Distribution
+            </div>
+            <div class="card-body">
+              <div id="chart-decisions-empty" class="d-none"></div>
+              <div class="chart-box"><canvas id="chart-decisions"></canvas></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-7">
+          <div class="card h-100">
+            <div class="card-header">
+              <i class="bi bi-shield-exclamation me-2 text-info"></i>Security Event Distribution (Audit Stream)
+            </div>
+            <div class="card-body">
+              <div id="chart-events-empty" class="d-none"></div>
+              <div class="chart-box"><canvas id="chart-security-events"></canvas></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Alerts & Recent Decisions -->
+      <div class="row g-3">
+        <div class="col-lg-6">
+          <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+              <span><i class="bi bi-exclamation-octagon me-2 text-danger"></i>Recent High/Critical Security Alerts</span>
+              <a href="audit-logs.html" class="small">View All</a>
+            </div>
+            <div class="card-body p-0" id="recent-alerts-container">
+              <div class="p-4 text-center text-muted">Loading alerts...</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+              <span><i class="bi bi-shield-check me-2 text-info"></i>Recent Authorization Decisions</span>
+              <a href="decisions.html" class="small">Inspect PDP</a>
+            </div>
+            <div class="card-body p-0" id="recent-decisions-container">
+              <div class="p-4 text-center text-muted">Loading decisions...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script type="module" src="../js/pages/dashboard.js"></script>
+</body>
+</html>
+

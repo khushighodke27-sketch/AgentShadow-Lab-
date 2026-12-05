@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workflow Visualization — AgentShadow X</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/theme.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+</head>
+<body>
+  <div id="app-shell">
+    <div id="page-workspace">
+      <div id="graph-status-banner"></div>
+
+      <!-- Toolbar -->
+      <div class="card mb-3">
+        <div class="card-body py-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <label for="workflow-select" class="small text-secondary mb-0">Workflow Run:</label>
+            <select id="workflow-select" class="form-select form-select-sm font-mono" style="min-width: 280px;">
+              <option value="">Loading workflows...</option>
+            </select>
+            <select id="layout-select" class="form-select form-select-sm" style="width: 155px;">
+              <option value="breadthfirst">Hierarchy Layout</option>
+              <option value="cose">Force (COSE)</option>
+              <option value="circle">Circular</option>
+              <option value="grid">Grid</option>
+            </select>
+          </div>
+          <div class="d-flex gap-2">
+            <button id="btn-fit-graph" class="btn btn-sm btn-outline-info" type="button">
+              <i class="bi bi-arrows-fullscreen me-1"></i>Fit Graph
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Legend -->
+      <div class="d-flex flex-wrap gap-2 mb-3 small">
+        <span class="soc-badge badge-active"><i class="bi bi-circle-fill"></i> Trusted Agent</span>
+        <span class="soc-badge badge-restricted"><i class="bi bi-exclamation-triangle-fill"></i> Suspicious / Restricted Agent</span>
+        <span class="soc-badge badge-untrusted"><i class="bi bi-diamond-fill"></i> Untrusted / Tainted Data</span>
+        <span class="soc-badge badge-purple"><i class="bi bi-hexagon-fill"></i> Sensitive Resource</span>
+        <span class="soc-badge badge-deny"><i class="bi bi-slash-circle"></i> Blocked Action Edge</span>
+        <span class="soc-badge badge-info"><i class="bi bi-arrow-right"></i> Delegation / Data Flow</span>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-lg-8">
+          <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+              <span><i class="bi bi-diagram-3 me-2 text-info"></i>Interactive Multi-Agent &amp; Data Flow Graph</span>
+              <span id="graph-meta-badge" class="small text-secondary font-mono">0 nodes · 0 edges</span>
+            </div>
+            <div class="card-body p-2">
+              <div id="cy-empty-state" class="d-none"></div>
+              <div id="cy-graph" class="cy-container"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="card h-100">
+            <div class="card-header">
+              <i class="bi bi-crosshair me-2 text-info"></i>Node &amp; Edge Inspector
+            </div>
+            <div class="card-body" id="graph-inspector">
+              <div class="state-panel">
+                <i class="bi bi-diagram-2"></i>
+                <h6 class="text-light">Select a Graph Element</h6>
+                <p class="small text-secondary mb-0">Click any agent, resource, artifact, or action edge to inspect real backend telemetry.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/cytoscape@3.29.2/dist/cytoscape.min.js"></script>
+  <script type="module" src="../js/pages/workflow-graph.js"></script>
+</body>
+</html>
+
