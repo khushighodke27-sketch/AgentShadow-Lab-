@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Session &amp; Landing — AgentShadow X</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/theme.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+</head>
+<body>
+  <div id="app-shell">
+    <div id="page-workspace">
+      <div class="row g-4 align-items-stretch">
+        <div class="col-lg-7">
+          <div class="card h-100">
+            <div class="card-body p-4 d-flex flex-column justify-content-between">
+              <div>
+                <div class="d-flex align-items-center gap-3 mb-3">
+                  <img src="../assets/logo.svg" alt="AgentShadow X" width="46" height="46" />
+                  <div>
+                    <span class="soc-badge badge-approval mb-1">Academic Cybersecurity Research Platform</span>
+                    <h2 class="h4 mb-0 fw-bold">AgentShadow X</h2>
+                  </div>
+                </div>
+                <p class="text-secondary mb-4">
+                  A Provenance-Aware Adaptive Trust and Risk-Budgeted Authorization Framework for Secure Multi-Agent AI Systems.
+                  Evaluate excessive agent permissions, indirect prompt injection taint propagation, cross-agent delegations,
+                  and non-resetting workflow risk budgets in a controlled synthetic simulation lab.
+                </p>
+
+                <div class="row g-3 mb-4">
+                  <div class="col-sm-6">
+                    <div class="kpi-card">
+                      <div class="kpi-label">Provenance &amp; Taint Engine</div>
+                      <div class="kpi-sub mt-2">Tracks data lineage across <code>TRUSTED</code>, <code>UNTRUSTED</code>, <code>SUSPICIOUS</code>, and <code>SENSITIVE</code> labels.</div>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="kpi-card">
+                      <div class="kpi-label">Adaptive Trust &amp; Risk Budget</div>
+                      <div class="kpi-sub mt-2">Deterministic trust scoring with automatic restriction/quarantine and non-resetting delegation risk budgets.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="alert alert-dark border border-secondary-subtle mb-0 small text-secondary">
+                <i class="bi bi-info-circle text-info me-2"></i>
+                <strong>Research Notice:</strong> All agents, files, databases, and attack payloads are synthetic simulations.
+                User-account authentication (<code>/api/auth/</code>) is <span class="soc-badge badge-planned">Planned</span>; access control currently uses the backend's <code>X-AgentShadow-Role</code> header.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+              <span><i class="bi bi-plug me-2 text-info"></i>Operator Session &amp; Backend Connection</span>
+              <span id="login-conn-badge" class="soc-badge badge-neutral">Checking...</span>
+            </div>
+            <div class="card-body p-4">
+              <form id="session-form" class="vstack gap-3">
+                <div>
+                  <label for="input-operator-name" class="form-label">Researcher / Operator Name</label>
+                  <input id="input-operator-name" type="text" class="form-control" placeholder="Research Operator" />
+                </div>
+
+                <div>
+                  <label for="input-role" class="form-label">Access Role (<code>X-AgentShadow-Role</code>)</label>
+                  <select id="input-role" class="form-select">
+                    <option value="OPERATOR">OPERATOR — Full Simulation, Policy &amp; Approval Access</option>
+                    <option value="VIEWER">VIEWER — Read-Only Telemetry (Mutations Return 403)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="input-api-base" class="form-label">Backend REST API Base URL</label>
+                  <input id="input-api-base" type="url" class="form-control font-mono" placeholder="http://127.0.0.1:8000/api" required />
+                  <div class="form-text text-muted small">Default Django dev server: <code>http://127.0.0.1:8000/api</code></div>
+                </div>
+
+                <div class="d-flex gap-2 flex-wrap pt-1">
+                  <button type="submit" class="btn btn-primary flex-grow-1">
+                    <i class="bi bi-check2-circle me-1"></i>Save Session &amp; Test Connection
+                  </button>
+                  <a href="dashboard.html" class="btn btn-outline-info">
+                    Open Dashboard <i class="bi bi-arrow-right ms-1"></i>
+                  </a>
+                </div>
+              </form>
+
+              <hr class="border-secondary-subtle my-4" />
+
+              <div id="backend-health-box" class="small">
+                <div class="text-muted">Checking backend subsystem readiness...</div>
+              </div>
+
+              <div class="mt-3 d-grid">
+                <button id="btn-bootstrap-system" type="button" class="btn btn-outline-info btn-sm">
+                  <i class="bi bi-database-add me-1"></i>Initialize / Bootstrap Seed Data (<code>POST /dashboard/bootstrap/</code>)
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="../js/pages/login.js"></script>
+</body>
+</html>
+

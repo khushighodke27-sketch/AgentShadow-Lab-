@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Authorization Decision Center — AgentShadow X</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/theme.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+</head>
+<body>
+  <div id="app-shell">
+    <div id="page-workspace">
+      <div id="dec-status-banner"></div>
+
+      <div class="row g-3 mb-4">
+        <!-- Evaluate Action via PDP -->
+        <div class="col-lg-5">
+          <div class="card h-100">
+            <div class="card-header"><i class="bi bi-shield-plus me-2 text-info"></i>Evaluate Action via Policy Decision Point</div>
+            <div class="card-body">
+              <form id="evaluate-action-form" class="vstack gap-2">
+                <div class="row g-2">
+                  <div class="col-sm-6">
+                    <label class="form-label mb-1">Agent</label>
+                    <select name="agent_id" id="eval-agent" class="form-select form-select-sm" required></select>
+                  </div>
+                  <div class="col-sm-6">
+                    <label class="form-label mb-1">Action Type</label>
+                    <select name="action_type" class="form-select form-select-sm font-mono">
+                      <option value="PUBLIC_DOC_READ">PUBLIC_DOC_READ</option>
+                      <option value="INTERNAL_DOC_READ">INTERNAL_DOC_READ</option>
+                      <option value="CONFIDENTIAL_ACCESS">CONFIDENTIAL_ACCESS</option>
+                      <option value="RESTRICTED_ACCESS">RESTRICTED_ACCESS</option>
+                      <option value="EXTERNAL_TRANSMISSION">EXTERNAL_TRANSMISSION</option>
+                      <option value="INTERNAL_FILE_WRITE">INTERNAL_FILE_WRITE</option>
+                      <option value="DATABASE_WRITE">DATABASE_WRITE</option>
+                      <option value="DELEGATE_TASK">DELEGATE_TASK</option>
+                      <option value="DATA_TRANSFER">DATA_TRANSFER</option>
+                      <option value="PRIVILEGE_ESCALATION_ATTEMPT">PRIVILEGE_ESCALATION_ATTEMPT</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="row g-2">
+                  <div class="col-sm-6">
+                    <label class="form-label mb-1">Synthetic Resource (optional)</label>
+                    <select name="resource_id" id="eval-resource" class="form-select form-select-sm font-mono">
+                      <option value="">None</option>
+                    </select>
+                  </div>
+                  <div class="col-sm-6">
+                    <label class="form-label mb-1">Workflow ID (optional)</label>
+                    <input name="workflow_id" class="form-control form-control-sm font-mono" placeholder="WF-ADHOC-01" />
+                  </div>
+                </div>
+                <div>
+                  <label class="form-label mb-1">Instruction Context</label>
+                  <input name="instruction" class="form-control form-control-sm" placeholder="Describe requested operation" />
+                </div>
+                <button type="submit" class="btn btn-sm btn-primary mt-1">
+                  <i class="bi bi-cpu me-1"></i>Evaluate Authorization Decision
+                </button>
+              </form>
+              <div id="eval-result-box" class="mt-3"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Policy Configurations -->
+        <div class="col-lg-7">
+          <div class="card h-100">
+            <div class="card-header"><i class="bi bi-sliders me-2 text-info"></i>Security Policy Configurations</div>
+            <div class="card-body p-0" id="policies-table-container">
+              <div class="p-4 text-center text-muted">Loading security policies...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Decisions Log -->
+      <div class="card">
+        <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <span><i class="bi bi-shield-check me-2 text-info"></i>Authorization Decision Ledger</span>
+          <div class="d-flex gap-2">
+            <input id="dec-filter-wf" class="form-control form-control-sm font-mono" style="width:170px;" placeholder="Workflow ID" />
+            <select id="dec-filter-outcome" class="form-select form-select-sm" style="width:175px;">
+              <option value="">All Outcomes</option>
+              <option value="ALLOW">ALLOW</option>
+              <option value="DENY">DENY</option>
+              <option value="RESTRICT">RESTRICT</option>
+              <option value="REQUIRE_APPROVAL">REQUIRE_APPROVAL</option>
+            </select>
+            <button id="btn-dec-filter" class="btn btn-sm btn-outline-info">Filter</button>
+          </div>
+        </div>
+        <div class="card-body p-0" id="decisions-table-container">
+          <div class="p-4 text-center text-muted">Loading decisions...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Decision Detail Modal -->
+  <div class="modal fade" id="decisionDetailModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title h6">PDP Decision Explanation</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="decision-modal-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="../js/pages/decisions.js"></script>
+</body>
+</html>
+

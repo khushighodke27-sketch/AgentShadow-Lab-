@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Audit Logs &amp; Forensics — AgentShadow X</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/theme.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+</head>
+<body>
+  <div id="app-shell">
+    <div id="page-workspace">
+      <div id="audit-status-banner"></div>
+
+      <!-- Hash-Chain Integrity Panel -->
+      <div class="card mb-3">
+        <div class="card-body py-3 d-flex flex-wrap justify-content-between align-items-center gap-3">
+          <div>
+            <div class="fw-semibold"><i class="bi bi-shield-lock me-2 text-info"></i>Tamper-Evident SHA-256 Hash Chain Verification</div>
+            <div id="integrity-summary-text" class="small text-secondary mt-1">Verifying cryptographic audit chain...</div>
+          </div>
+          <button id="btn-verify-integrity" class="btn btn-sm btn-outline-info">
+            <i class="bi bi-check2-all me-1"></i>Verify Hash Chain
+          </button>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="card mb-3">
+        <div class="card-body py-3 d-flex flex-wrap gap-2 align-items-center">
+          <input id="audit-filter-wf" class="form-control form-control-sm font-mono" style="width:165px;" placeholder="Workflow ID" />
+          <input id="audit-filter-agent" class="form-control form-control-sm font-mono" style="width:165px;" placeholder="Agent ID or Name" />
+          <select id="audit-filter-sev" class="form-select form-select-sm" style="width:140px;">
+            <option value="">All Severities</option>
+            <option value="INFO">INFO</option>
+            <option value="LOW">LOW</option>
+            <option value="MEDIUM">MEDIUM</option>
+            <option value="HIGH">HIGH</option>
+            <option value="CRITICAL">CRITICAL</option>
+          </select>
+          <select id="audit-filter-type" class="form-select form-select-sm" style="width:205px;">
+            <option value="">All Event Types</option>
+            <option value="AUTHORIZATION_DECISION">AUTHORIZATION_DECISION</option>
+            <option value="TRUST_UPDATE">TRUST_UPDATE</option>
+            <option value="PROVENANCE_TRANSFER">PROVENANCE_TRANSFER</option>
+            <option value="TAINT_DETECTED">TAINT_DETECTED</option>
+            <option value="BUDGET_WARNING">BUDGET_WARNING</option>
+            <option value="BUDGET_EXCEEDED">BUDGET_EXCEEDED</option>
+            <option value="PRIVILEGE_ESCALATION">PRIVILEGE_ESCALATION</option>
+            <option value="APPROVAL_DECISION">APPROVAL_DECISION</option>
+            <option value="AGENT_STATUS_CHANGE">AGENT_STATUS_CHANGE</option>
+            <option value="SIMULATION_EVENT">SIMULATION_EVENT</option>
+          </select>
+          <button id="btn-audit-filter" class="btn btn-sm btn-primary">Apply Filters</button>
+        </div>
+      </div>
+
+      <!-- Audit Table -->
+      <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <span><i class="bi bi-journal-text me-2 text-info"></i>Security Audit Log Stream</span>
+          <span id="audit-count-label" class="small text-secondary font-mono">0 records</span>
+        </div>
+        <div class="card-body p-0" id="audit-table-container">
+          <div class="p-4 text-center text-muted">Loading audit logs...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Forensic Event Modal -->
+  <div class="modal fade" id="auditDetailModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title h6">Forensic Audit Record</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="audit-modal-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="../js/pages/audit-logs.js"></script>
+</body>
+</html>
+
