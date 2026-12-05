@@ -65,3 +65,21 @@
 2. **Backend Isolation:** No files under `backend/` are modified by frontend work; integration assumes Member 1's backend server running at the configured API base URL (default `http://127.0.0.1:8000/api/`).
 3. **Two-Developer Workflow:** All API calls route through `frontend/js/api.js` so any future backend URL or schema adjustments require changes in one layer.
 
+---
+
+## 5. Integration Verification (2026-12-06)
+
+Verification was run on `feature/backend-security-engine` after the frontend merge, using the existing SQLite database and the local Django and Python HTTP servers.
+
+- `python manage.py check`: passed with no issues.
+- `python manage.py test`: 14 tests passed.
+- All 17 frontend JavaScript files passed `node --check`. No separate frontend automated test runner is present.
+- All 13 frontend pages loaded from the browser; all 13 sidebar links navigated to their expected page. The shared refresh showed the backend online.
+- Cross-origin browser requests to 20 list, dashboard, health, and integrity endpoints returned HTTP 200. Browser preflight succeeded with `X-AgentShadow-Role`; a VIEWER write returned HTTP 403 and an OPERATOR bootstrap returned HTTP 200.
+- Browser workflows exercised agent filtering, seed/update/create/delegation, prebuilt and custom simulations, replay, Cytoscape graph rendering, provenance ingestion and chain inspection, PDP evaluation, policy activation/restoration, approval resolution, trust/risk/audit views and filters, experiment seeding/runs, report JSON/CSV generation, and print invocation.
+- The persisted experiment payload uses percentage fields such as `attack_block_rate_pct`; the experiment and report pages now display those values without multiplying by 100. Taint detection uses the backend's flagged-workflow and scenario counts.
+- Pending approvals are returned as `{count, pending_approvals}`. The shared list normalizer now handles this envelope for both the approvals page and navigation badge. The API client explains VIEWER-role 403 responses as read-only access instead of reporting missing login credentials.
+- The local database currently contains the original five agents, seven resources, and five scenarios, plus persisted synthetic integration runs and audit/provenance records. The test-created agent was deleted, EmailAgent trust was restored to `0.8`, and the pending approval queue is empty.
+
+The requested Windows launcher is `start_project.bat`; it starts both local servers and opens the frontend without running migrations or resetting database contents.
+

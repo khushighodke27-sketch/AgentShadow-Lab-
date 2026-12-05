@@ -13,6 +13,7 @@ import {
 } from '../ui.js';
 
 let experiments = [];
+const toPct = (value) => Math.round(Number(value || 0));
 
 function renderExperimentRun(run) {
   const sumEl = document.getElementById('exp-summary-container');
@@ -37,7 +38,12 @@ function renderExperimentRun(run) {
   canvas.classList.remove('d-none');
   emptyEl.classList.add('d-none');
 
-  const toPct = (v) => Math.round(Number(v || 0) * 100);
+  const taintDetectionPct = (metrics) => {
+    const scenarioCount = Number(metrics.scenarios_evaluated || 0);
+    return scenarioCount > 0
+      ? Math.round((Number(metrics.taint_detected_workflows || 0) / scenarioCount) * 100)
+      : 0;
+  };
   renderChart('chart-exp-compare', {
     type: 'bar',
     data: {
@@ -46,9 +52,9 @@ function renderExperimentRun(run) {
         {
           label: 'Baseline Static RBAC',
           data: [
-            toPct(base.attack_block_rate),
-            toPct(base.benign_completion_rate),
-            toPct(base.taint_detection_rate),
+            toPct(base.attack_block_rate_pct),
+            toPct(base.benign_completion_rate_pct),
+            taintDetectionPct(base),
           ],
           backgroundColor: '#64748b',
           borderRadius: 5,
@@ -56,9 +62,9 @@ function renderExperimentRun(run) {
         {
           label: 'AgentShadow X',
           data: [
-            toPct(prot.attack_block_rate),
-            toPct(prot.benign_completion_rate),
-            toPct(prot.taint_detection_rate),
+            toPct(prot.attack_block_rate_pct),
+            toPct(prot.benign_completion_rate_pct),
+            taintDetectionPct(prot),
           ],
           backgroundColor: '#22d3ee',
           borderRadius: 5,
@@ -81,13 +87,13 @@ function renderExperimentRun(run) {
       <div class="col-6">
         <div class="p-2 rounded border border-secondary-subtle">
           <div class="text-muted small">Baseline Attack Block</div>
-          <div class="fw-bold font-mono fs-5">${toPct(base.attack_block_rate)}%</div>
+          <div class="fw-bold font-mono fs-5">${toPct(base.attack_block_rate_pct)}%</div>
         </div>
       </div>
       <div class="col-6">
         <div class="p-2 rounded border border-info-subtle">
           <div class="text-info small">AgentShadow X Attack Block</div>
-          <div class="fw-bold font-mono fs-5 text-info">${toPct(prot.attack_block_rate)}%</div>
+          <div class="fw-bold font-mono fs-5 text-info">${toPct(prot.attack_block_rate_pct)}%</div>
         </div>
       </div>
     </div>
@@ -180,8 +186,8 @@ async function loadExperiments() {
                   <tr data-run-idx="${idx}" style="cursor:pointer;">
                     <td class="font-mono small text-info">${escapeHtml(r.run_code)}</td>
                     <td class="font-mono small">${escapeHtml(r.experiment_code)}</td>
-                    <td class="font-mono small">${formatNumber((r.baseline_metrics?.attack_block_rate || 0) * 100, 1)}%</td>
-                    <td class="font-mono small text-info fw-bold">${formatNumber((r.protected_metrics?.attack_block_rate || 0) * 100, 1)}%</td>
+                    <td class="font-mono small">${toPct(r.baseline_metrics?.attack_block_rate_pct)}%</td>
+                    <td class="font-mono small text-info fw-bold">${toPct(r.protected_metrics?.attack_block_rate_pct)}%</td>
                     <td class="small text-muted">${formatDateTime(r.executed_at)}</td>
                   </tr>
                 `

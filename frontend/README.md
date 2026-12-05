@@ -26,13 +26,25 @@ Frontend user interface for **AgentShadow X: A Provenance-Aware Adaptive Trust a
 
 ## Running Locally
 
-Serve `frontend/` over HTTP (required for ES modules):
+### Windows Full-Stack Start
+
+From the repository root, run `start_project.bat`. It starts Django at `http://127.0.0.1:8000`, serves the frontend at `http://127.0.0.1:5173`, and opens the application. Python, Django, and Django REST Framework must be installed; the script does not migrate or seed the existing database.
+
+### Manual Start
+
+Start the backend from `backend/`:
+
+```bash
+python manage.py runserver 127.0.0.1:8000
+```
+
+In a second terminal, serve `frontend/` over HTTP (required for ES modules):
 
 ```bash
 cd frontend
-python -m http.server 5173
+python -m http.server 5173 --bind 127.0.0.1
 ```
 
-Then open `http://127.0.0.1:5173/pages/login.html` and point the Backend API Base URL to Member 1's Django server (default `http://127.0.0.1:8000/api`).
+Open `http://127.0.0.1:5173/`; the entry page redirects to Session & Landing. The default API base is `http://127.0.0.1:8000/api`.
 
-> **Note:** Backend modules live outside `frontend/` and are managed separately. Frontend views integrate exclusively with backend REST APIs and display offline/empty states whenever the backend is unreachable.
+> **Note:** Frontend views use the Django REST APIs and display offline/empty states whenever the backend is unreachable. User-account authentication is not implemented; VIEWER/OPERATOR is a client role header, not an authentication boundary.

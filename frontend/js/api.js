@@ -17,6 +17,7 @@ export class ApiError extends Error {
 export function unwrapList(data) {
   if (Array.isArray(data)) return data;
   if (data && Array.isArray(data.results)) return data.results;
+  if (data && Array.isArray(data.pending_approvals)) return data.pending_approvals;
   return [];
 }
 
@@ -67,9 +68,11 @@ async function request(path, options = {}) {
 
   if (!response.ok) {
     const detail =
-      (payload && (payload.detail || payload.message || payload.error)) ||
-      (typeof payload === 'object' && payload ? JSON.stringify(payload) : null) ||
-      `HTTP ${response.status} ${response.statusText}`;
+      response.status === 403 && AppConfig.getRole() === 'VIEWER'
+        ? 'The VIEWER role is read-only. Switch to OPERATOR to perform this action.'
+        : (payload && (payload.detail || payload.message || payload.error)) ||
+          (typeof payload === 'object' && payload ? JSON.stringify(payload) : null) ||
+          `HTTP ${response.status} ${response.statusText}`;
     throw new ApiError(detail, { status: response.status, payload });
   }
 

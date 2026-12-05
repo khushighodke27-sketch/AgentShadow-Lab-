@@ -84,8 +84,8 @@ async function loadReports() {
               ? `<div class="p-3 rounded border border-secondary-subtle mb-4 small">
                   <div><strong>Run:</strong> <span class="font-mono">${escapeHtml(latestExp.run_code)}</span> (${escapeHtml(latestExp.experiment_code)})</div>
                   <div class="mt-1">
-                    Baseline Attack Block Rate: <span class="font-mono">${formatNumber((latestExp.baseline_metrics?.attack_block_rate || 0) * 100, 1)}%</span> ·
-                    AgentShadow X Attack Block Rate: <span class="font-mono text-info fw-bold">${formatNumber((latestExp.protected_metrics?.attack_block_rate || 0) * 100, 1)}%</span>
+                    Baseline Attack Block Rate: <span class="font-mono">${formatNumber(latestExp.baseline_metrics?.attack_block_rate_pct ?? 0, 1)}%</span> ·
+                    AgentShadow X Attack Block Rate: <span class="font-mono text-info fw-bold">${formatNumber(latestExp.protected_metrics?.attack_block_rate_pct ?? 0, 1)}%</span>
                   </div>
                 </div>`
               : '<div class="text-muted small mb-4">No benchmark experiment runs recorded yet.</div>'
